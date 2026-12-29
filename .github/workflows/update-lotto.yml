@@ -1,0 +1,43 @@
+name: Update Lotto 645 results
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 13 * * 6'
+    - cron: '35 14 * * 6'
+    - cron: '10 0 * * 0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lotto-update-main
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Validate collector
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Fetch and verify official draw results
+        run: python3 scripts/update_lotto.py
+
+      - name: Commit validated data
+        run: |
+          if git diff --quiet -- lotto-data.json; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lotto-data.json
+          git commit -m "Update verified Lotto results"
+          git push origin HEAD:main
