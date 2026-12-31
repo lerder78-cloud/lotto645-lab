@@ -124,7 +124,7 @@ let stats={total:0,hit:0,wins:0};rows.slice(1,5).forEach(s=>{stats.total+=s.tota
 $('testBtn').onclick=backtest;
 const repoKey='lotto645-github-repo-v12', metaKey='lotto645-sync-meta-v12';
 // Optional: set a default repo before distributing the HTML to multiple devices.
-const DEFAULT_REPO='';
+const DEFAULT_REPO='lerder78-cloud/lotto645-lab';
 const validRepo=s=>typeof s==='string'&&/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})\/[A-Za-z0-9_.-]{1,100}$/.test(s)&&!s.endsWith('/.')&&!s.endsWith('/..');
 let repo=get(repoKey,DEFAULT_REPO);if(!validRepo(repo))repo='';
 let syncMeta=get(metaKey,null),updating=false,lastAttempt=0;
